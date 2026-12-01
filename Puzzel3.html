@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sinterklaas Puzzel Floralaan</title>
 
     <style>
@@ -57,6 +59,17 @@
             color: #b00020;
         }
 
+        /* Afbeelding bij fout antwoord */
+        #errorImage {
+            display: none;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        /* Succesmelding */
         #success {
             display: none;
             margin-top: 25px;
@@ -71,6 +84,7 @@
 
         #qr {
             width: 220px;
+            max-width: 100%;
             margin-top: 10px;
         }
     </style>
@@ -82,9 +96,7 @@
 
     <h1>🎁 Sinterklaas Puzzel Floralaan</h1>
 
-    <p>
-        Wie is je favoriete zoon (slechts één antwoord goed)?
-    </p>
+    <p>Wie is je favoriete zoon (slechts één antwoord goed)?</p>
 
     <input
         id="secret"
@@ -97,15 +109,22 @@
         Controleer
     </button>
 
-    <div id="message"></div>
+    <!-- Foutmelding -->
+    <div id="message" aria-live="polite"></div>
 
+    <!-- Afbeelding bij fout antwoord -->
+    <img
+        id="errorImage"
+        src="https://image.volkskrant.nl/18394232/feature-crop/1200/1200/de-foto-van-mikey-wilson-tijdens-de-uefa-cup-finale-feyenoord"
+        alt="Afbeelding bij fout antwoord"
+    >
+
+    <!-- Succesmelding met QR-code -->
     <div id="success">
 
         <h2>Goed gedaan! 🎉</h2>
 
-        <p>
-            Scan de QR-code om verder te gaan.
-        </p>
+        <p>Scan de QR-code om verder te gaan.</p>
 
         <img
             id="qr"
@@ -121,30 +140,46 @@
 
 function checkWord() {
 
-    const input =
-        document.getElementById("secret").value
+    const input = document.getElementById("secret").value
         .trim()
         .toUpperCase();
 
-    const message =
-        document.getElementById("message");
-
-    const success =
-        document.getElementById("success");
+    const message = document.getElementById("message");
+    const success = document.getElementById("success");
+    const errorImage = document.getElementById("errorImage");
 
     if (input === "KOEN") {
 
+        // Correct antwoord
         message.innerText = "";
+
+        // QR-code tonen
         success.style.display = "block";
+
+        // Foutafbeelding verbergen
+        errorImage.style.display = "none";
 
     } else {
 
+        // Fout antwoord
         message.innerText =
             "Helaas, dat is niet het juiste woord. Probeer het nog eens!";
 
+        // QR-code verbergen
         success.style.display = "none";
+
+        // Foutafbeelding tonen
+        errorImage.style.display = "block";
+
     }
 }
+
+// Ook controleren wanneer op Enter wordt gedrukt
+document.getElementById("secret").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkWord();
+    }
+});
 
 </script>
 
