@@ -59,7 +59,7 @@
             color: #b00020;
         }
 
-        /* Afbeelding bij fout antwoord */
+        /* GIF bij fout antwoord */
         #errorImage {
             display: none;
             width: 100%;
@@ -80,6 +80,16 @@
 
         #success h2 {
             color: #237a32;
+        }
+
+        /* GIF bij goed antwoord */
+        #successImage {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            margin: 15px auto;
+            border-radius: 10px;
         }
 
         #qr {
@@ -112,20 +122,28 @@
     <!-- Foutmelding -->
     <div id="message" aria-live="polite"></div>
 
-    <!-- Afbeelding bij fout antwoord -->
+    <!-- GIF bij fout antwoord -->
     <img
         id="errorImage"
         src="https://media.tenor.com/oQUEEWbvMegAAAAM/sorry-who-rohit-shetty.gif"
-        alt="Afbeelding bij fout antwoord"
+        alt="GIF bij fout antwoord"
     >
 
-    <!-- Succesmelding met QR-code -->
+    <!-- Succesmelding met GIF en QR-code -->
     <div id="success">
 
         <h2>Goed gedaan! 🎉</h2>
 
+        <!-- GIF bij goed antwoord -->
+        <img
+            id="successImage"
+            src="https://media.tenor.com/oQUEEWbvMegAAAAM/sorry-who-rohit-shetty.gif"
+            alt="GIF bij goed antwoord"
+        >
+
         <p>Scan de QR-code om verder te gaan.</p>
 
+        <!-- QR-code -->
         <img
             id="qr"
             alt="QR-code"
@@ -153,22 +171,21 @@ function checkWord() {
         // Correct antwoord
         message.innerText = "";
 
-        // QR-code tonen
+        // Succesmelding, GIF en QR-code tonen
         success.style.display = "block";
 
-        // Foutafbeelding verbergen
+        // GIF bij fout antwoord verbergen
         errorImage.style.display = "none";
 
     } else {
 
         // Fout antwoord
-        message.innerText =
-            "Wat een onzin, FOUT!";
+        message.innerText = "Wat een onzin, FOUT!";
 
-        // QR-code verbergen
+        // Succesmelding verbergen
         success.style.display = "none";
 
-        // Foutafbeelding tonen
+        // GIF bij fout antwoord tonen
         errorImage.style.display = "block";
 
     }
