@@ -121,18 +121,16 @@
 
 function checkWord() {
 
-    const input =
-        document.getElementById("secret").value
-        .trim()
-        .toUpperCase();
+    const input = document.getElementById("secret").value.trim();
 
-    const message =
-        document.getElementById("message");
+    // Zet de invoer om naar een getal
+    const number = Number(input.replace(",", "."));
 
-    const success =
-        document.getElementById("success");
+    const message = document.getElementById("message");
+    const success = document.getElementById("success");
 
-    if (input === "OUWE") {
+    // Controleer of het een geldig getal groter dan 1 is
+    if (input !== "" && Number.isFinite(number) && number > 1) {
 
         message.innerText = "";
         success.style.display = "block";
@@ -143,6 +141,7 @@ function checkWord() {
             "Helaas, dat is niet het juiste woord. Probeer het nog eens!";
 
         success.style.display = "none";
+
     }
 }
 
